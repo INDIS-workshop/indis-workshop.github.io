@@ -1,0 +1,45 @@
+# Prose shown on the page. Markdown is allowed (**bold**, [link](https://...)).
+# In blocks that start with "|", every line must keep its two-space indent.
+
+about: |
+  Data networks are the circulatory system of modern science, discovery and industry. As scientific computing scales toward exascale and beyond, the demands on research networks grow in volume and in complexity: AI workloads alone are estimated to require terabit-scale links per GPU, and scientific collaborations span national labs, universities and industry partners across continents. Capacity, flexibility, consistency and cross-organizational collaboration remain open problems.
+
+  Networks must now support not only bulk data transfer but also real-time coupling of instruments and computing, federated learning across organizational boundaries, and the reproducibility standards of open science. The Asia-Pacific region, home to some of the world's most ambitious scientific infrastructure, is central to this effort.
+
+  **INDIS-SCA** brings the INDIS community to SupercomputingAsia. The workshop connects HPC and networking researchers, infrastructure operators, industry practitioners and students from the Asia-Pacific region with their peers in Europe and the Americas, to share early results, stress-test ideas, and build the cross-institutional collaborations that data-intensive science needs. It aims to start a sister series of INDIS at SC for the Asia-Pacific HPC and research-networking community.
+
+scope:
+  - High-performance and high-speed networking for HPC and AI workloads
+  - Research testbeds and experimental infrastructure, including international and distributed deployments
+  - Network programmability and software-defined networking for dynamic scientific workflows
+  - Security, resilience and data protection in cross-organizational scientific collaborations
+  - Reproducibility and open science through artifact-driven research
+  - Public–private partnerships and cross-sector collaborations in network-enabled science
+
+series: |
+  The International Workshop on Innovating the Network for Data-Intensive Science (INDIS) has been part of the SC conference series since SC14 in New Orleans; its 13th edition took place at SC26 in Chicago. INDIS at SC draws around 100 attendees and ranked in the top 5 of 32 SC25 workshops by number of submissions. [More about INDIS at SC](https://scinet.supercomputing.org/community/indis/)
+
+dates_note: All deadlines are Anywhere on Earth (AoE) unless stated otherwise.
+
+cfp_intro: |
+  We invite researchers, practitioners and policymakers to take part in this half-day workshop on the modern challenges of networking research, and to submit a **one-page extended abstract** on topics including, but not limited to:
+
+guidelines:
+  - label: Format
+    value: One-page extended abstract in PDF. Template to be announced.
+  - label: Submission
+    value: TBA (via EasyChair)
+  - label: Selection
+    value: TBA
+  - label: Presentation
+    value: Accepted abstracts are presented as lightning talks. At least one author must register for SCA2027 and present in person.
+  - label: Publication
+    value: TBA
+
+program_note: Half-day workshop, in person. Times will be added once SCA2027 confirms the session.
+
+registration: |
+  INDIS-SCA is part of SCA2027. There is no workshop-only registration: everyone registered for [SCA2027](https://sca27.sc-asia.org/register/) can attend the workshop at no additional cost.
+
+contact: |
+  For questions about the workshop or about submissions, please contact the workshop chairs.

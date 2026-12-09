@@ -1,0 +1,17 @@
+# Important dates, in display order. Write TBA for unknown dates.
+# Deadline extended? Put the old date in `previous:`; it is shown struck through.
+# `highlight: true` emphasises a row.
+
+- what: Extended abstract submission deadline
+  date: TBA
+  highlight: true
+
+- what: Notification of acceptance
+  date: TBA
+
+- what: SCA2027 early-bird registration ends
+  date: 31 January 2027
+
+- what: Workshop day (in person, Singapore)
+  date: TBA (1 or 4 March 2027)
+  highlight: true

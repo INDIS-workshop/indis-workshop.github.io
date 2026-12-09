@@ -1,0 +1,27 @@
+# Logo strip near the bottom of the page.
+# Files live in assets/img/logos/. `height` is the display height in pixels
+# (tune it so the logos look balanced; very wide logos need a smaller height).
+# `dark: true` puts a logo made for dark backgrounds on a dark tile.
+
+- title: Organized by
+  items:
+    - name: University of Amsterdam
+      url: https://www.uva.nl/en
+      image: /assets/img/logos/uva.svg
+      height: 28
+    - name: Fortaegis
+      url: https://fortaegis.com/
+      image: /assets/img/logos/fortaegis.svg
+      height: 26
+    - name: Illinois Institute of Technology
+      url: https://www.iit.edu/
+      image: /assets/img/logos/illinois-tech.svg
+      height: 22
+
+- title: In conjunction with
+  items:
+    - name: SupercomputingAsia 2027
+      url: https://sca27.sc-asia.org/
+      image: /assets/img/logos/sca2027.png
+      height: 76
+      dark: true

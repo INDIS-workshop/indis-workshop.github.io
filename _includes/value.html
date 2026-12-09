@@ -1,0 +1,14 @@
+{%- comment -%}
+  Renders a value. "TBA" (or "TBA (hint)") becomes a TBA badge followed by the hint.
+  Parameters: v = the value; md = true to render Markdown inline.
+{%- endcomment -%}
+{%- assign vv = include.v | default: "TBA" | append: "" | strip -%}
+{%- assign vv_head = vv | slice: 0, 3 -%}
+{%- if vv_head == "TBA" -%}
+{%- assign vv_rest = vv | remove_first: "TBA" | strip -%}
+<span class="tba">TBA</span>{% if vv_rest != "" %} <span class="tba-hint">{{ vv_rest }}</span>{% endif %}
+{%- elsif include.md -%}
+{{ vv | markdownify | remove: "<p>" | remove: "</p>" | strip }}
+{%- else -%}
+{{ vv }}
+{%- endif -%}

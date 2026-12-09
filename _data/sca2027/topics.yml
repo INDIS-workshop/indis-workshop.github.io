@@ -1,0 +1,13 @@
+# Topics of the call for extended abstracts, shown as a numbered list. Markdown allowed.
+
+- "Network innovations: novel approaches, protocols, and algorithms to meet the current and emerging requirements for data-intensive applications."
+- High-performance network testbeds and simulations for parallel and distributed science experiments and workloads.
+- High-performance and large-scale network monitoring, control, and management services.
+- Software-defined networking (SDN) and network function virtualization (NFV) in the service of data science applications.
+- AI and machine learning algorithms for network telemetry, performance measurements, network and input/output (I/O) profile analytics, and high-touch solutions on network packets, flows, and hardware stats to identify patterns and troubleshoot issues.
+- Compute in-network (also known as edge-middleware computing platforms) and offloaded infrastructure services on programmable hardware (e.g., FPGA).
+- High-performance data streaming and memory-to-memory transfer applications and techniques.
+- Wireless and quantum networking and testbeds.
+- End-to-end quality of service (QoS) performance and traffic engineering (TE) applications.
+- Multi-domain networking, including hybrid clouds and multi-domain authorization.
+- Scientific data privacy, security, integrity, provenance, and sharing in multi-domain environments.

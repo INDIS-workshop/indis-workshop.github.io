@@ -1,0 +1,61 @@
+# People shown on the page.
+# Fields: name, role (optional), affiliation, country (optional),
+#         url (homepage, optional), photo (optional).
+# Without a photo, the person's initials are shown.
+#
+# Photos: made with tools/portrait.py (see README): head-and-shoulders, the person
+# in greyscale in front of a shared sand-toned skyline, 240 x 240 px, in assets/img/people/.
+# The current ones are based on the official profile photos from UvA, Fortaegis
+# and Illinois Tech.
+
+keynotes:
+  - name: TBA
+    # affiliation: University of ...
+    # url: https://...
+    # photo: /assets/img/people/speaker.jpg
+    # title: Title of the talk
+    # abstract: |
+    #   ...
+    # bio: |
+    #   ...
+
+groups:
+  - title: Workshop co-chairs
+    members:
+      - name: Ana Oprescu
+        affiliation: University of Amsterdam
+        country: The Netherlands
+        url: https://www.uva.nl/en/profile/o/p/a.m.oprescu/a.m.oprescu.html
+        photo: /assets/img/people/oprescu.jpg
+      - name: Marc Makkes
+        affiliation: Fortaegis
+        country: The Netherlands
+        url: https://fortaegis.com/dr-ir-marc-makkes
+        photo: /assets/img/people/makkes.jpg
+
+  - title: Advisors
+    members:
+      - name: Nik Sultana
+        role: Co-chair, INDIS at SC26
+        affiliation: Illinois Institute of Technology
+        country: USA
+        url: https://www.iit.edu/directory/people/nik-sultana
+        photo: /assets/img/people/sultana.jpg
+      - name: Cees de Laat
+        role: Founder of the INDIS series
+        affiliation: University of Amsterdam
+        country: The Netherlands
+        url: https://www.uva.nl/en/profile/l/a/c.t.a.m.delaat/c.t.a.m.delaat.html
+        photo: /assets/img/people/delaat.jpg
+
+  - title: Regional chair (South-East Asia)
+    members: []
+    empty_note: To be announced.
+
+  - title: Program committee
+    members: []
+    empty_note: To be announced.
+
+  - title: Publicity chair
+    members: []
+    empty_note: To be announced.

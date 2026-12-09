@@ -1,0 +1,11 @@
+{%- assign pp = include.p -%}
+<li class="person">
+  {% include avatar.html p=pp %}
+  <div class="person-text">
+    <p class="person-name">{% if pp.url and pp.url != "" %}<a href="{{ pp.url }}">{{ pp.name }}</a>{% else %}{{ pp.name }}{% endif %}</p>
+    {%- if pp.role and pp.role != "" %}
+    <p class="person-role">{{ pp.role }}</p>
+    {%- endif %}
+    <p class="person-affil">{% include value.html v=pp.affiliation %}{% if pp.country and pp.country != "" %}, {{ pp.country }}{% endif %}</p>
+  </div>
+</li>

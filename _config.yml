@@ -1,0 +1,24 @@
+# Site-wide settings. Restart `jekyll serve` after changing this file.
+title: INDIS-SCA
+description: >-
+  INDIS-SCA: the International Workshop on Innovating the Network for
+  Data-Intensive Science at SupercomputingAsia.
+# url and baseurl are not set: GitHub Pages fills them in from the repository
+# (https://indis-workshop.github.io once the repository is in the INDIS-workshop organization).
+
+# The root address (/) redirects here. Change it when a new edition goes live.
+latest_edition: /sca2027/
+
+markdown: kramdown
+kramdown:
+  input: GFM
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
+  - tools/
+
+# Do not write a .jekyll-cache folder.
+disable_disk_cache: true

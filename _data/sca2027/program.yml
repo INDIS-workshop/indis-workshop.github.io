@@ -1,0 +1,37 @@
+# Program, in order. Once times are known, add e.g. `time: "13:30"` to each item
+# (keep the quotes: YAML misreads an unquoted 13:30 as a number).
+# `kind: break` styles an item as a break. Markdown allowed in `details`.
+
+- title: Opening of INDIS-SCA
+  who: Ana Oprescu and Marc Makkes, workshop co-chairs
+  duration: 30 min
+  details: Objectives and goals of the workshop, in the context of SCA and the INDIS series at SC.
+
+- title: "INDIS at SC: history, structure and objectives"
+  who: Cees de Laat, founder of the INDIS series
+  duration: 15 min
+
+- title: Coffee break
+  kind: break
+  duration: 15–30 min
+  details: Poster / demo session during the break to be confirmed.
+
+- title: Keynote
+  who: TBA
+  duration: 30–45 min
+  details: A keynote on network topics in the INDIS-SC style.
+
+- title: Lightning talks
+  who: Authors of accepted extended abstracts
+  duration: 30–45 min
+  details: Short presentations that bring in new viewpoints, in particular from the Asia-Pacific region.
+
+- title: Round table
+  who: All participants
+  duration: 30–45 min
+  details: |
+    1. **Compiling challenges.** Everyone briefly names one key challenge they face related to networks and HPC.
+    2. **Hot topics.** The group selects 3–4 topics of common interest; participants join one topic table.
+    3. **Rapid problem solving.** In one or two rounds, each table proposes a solution, or a way forward, for its topic.
+
+    The discussion also collects ideas for future editions and volunteers for the next organizing team.

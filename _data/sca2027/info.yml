@@ -1,0 +1,52 @@
+# Key facts for INDIS-SCA 2027.
+# Write TBA for anything not yet known; "TBA (hint)" shows the hint next to the badge.
+
+short_name: INDIS-SCA 2027
+full_name: Annual International Workshop on Innovating the Network for Data-Intensive Science
+
+host:
+  name: SupercomputingAsia 2027
+  short: SCA2027
+  url: https://sca27.sc-asia.org/
+  dates: 1–4 March 2027
+
+date: TBA (Monday 1 or Thursday 4 March 2027)
+time: Afternoon, 13:30–16:30 SGT (tentative)
+room: TBA
+
+# Banner photo. Source: Wikimedia Commons, "Skyline of the Central Business District
+# of Singapore seen from across Marina Bay - 20140129.jpg", CC0 (no attribution required).
+banner:
+  src: /assets/img/banner/singapore-marina-bay.jpg
+
+venue:
+  name: Marina Bay Sands Expo & Convention Centre
+  address: 10 Bayfront Avenue, Singapore 018956
+  city: Singapore
+  transit: Bayfront (Circle and Downtown lines)
+  # Source: WordPress Photo Directory (wordpress.org/photos/photo/65568aaf5e), CC0.
+  photo:
+    src: /assets/img/venue/marina-bay-sands.jpg
+    alt: Marina Bay Sands and the Singapore skyline seen from the Marina Bay waterfront
+    caption: Marina Bay Sands, Singapore
+  links:
+    - label: Map
+      url: https://www.google.com/maps/search/?api=1&query=Sands+Expo+and+Convention+Centre+Singapore
+    - label: Venue information on the SCA2027 website
+      url: https://sca27.sc-asia.org/about-the-event/
+    - label: Discover Singapore (SCA2027)
+      url: https://sca27.sc-asia.org/discover-sg/
+
+links:
+  submission: TBA   # EasyChair submission link
+  registration: https://sca27.sc-asia.org/register/
+  series: https://scinet.supercomputing.org/community/indis/
+
+contact:
+  email: TBA
+  mailing_list: TBA
+
+# Newest first. Markdown allowed.
+news:
+  - date: Dec 2026
+    text: INDIS-SCA is confirmed as a workshop of [SCA2027](https://sca27.sc-asia.org/programme/). The call for extended abstracts opens soon.

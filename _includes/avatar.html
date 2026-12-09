@@ -1,0 +1,11 @@
+{%- comment -%}
+  Round avatar: the photo if `photo` is set, otherwise the person's initials.
+  Parameter: p = person.
+{%- endcomment -%}
+{%- assign av = include.p -%}
+{%- if av.photo and av.photo != "" -%}
+<img class="avatar" src="{{ av.photo | relative_url }}" alt="Photo of {{ av.name }}" loading="lazy">
+{%- else -%}
+{%- assign av_parts = av.name | split: " " -%}
+<span class="avatar avatar-initials" aria-hidden="true">{{ av_parts.first | slice: 0 }}{% if av_parts.size > 1 %}{{ av_parts.last | slice: 0 }}{% endif %}</span>
+{%- endif -%}

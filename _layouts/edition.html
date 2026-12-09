@@ -1,0 +1,249 @@
+---
+layout: default
+---
+{%- comment -%}
+  One workshop edition. All content comes from _data/<edition>/*.yml,
+  where <edition> is set in the page's front matter (e.g. edition: sca2027).
+{%- endcomment -%}
+{%- assign e = site.data[page.edition] -%}
+{%- assign info = e.info -%}
+{%- assign text = e.text %}
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-title" href="#top">{{ info.short_name }}</a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#dates">Dates</a>
+      <a href="#cfp">Call for Abstracts</a>
+      <a href="#program">Program</a>
+      <a href="#keynote">Keynote</a>
+      <a href="#organizers">Organizers</a>
+      <a href="#venue">Venue</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="banner" id="top" style="--banner-image: url('{{ info.banner.src | relative_url }}')">
+  <div class="container banner-inner">
+    <h1><img class="banner-mark" src="{{ '/assets/img/logo-mark-white.svg' | relative_url }}" alt="">{{ info.short_name }}</h1>
+    <p class="banner-subtitle">{{ info.full_name }}</p>
+    <p class="banner-meta">
+      {{ info.venue.name }}, {{ info.venue.city }} · in conjunction with <a href="{{ info.host.url }}">{{ info.host.name }}</a><br>
+      {% include value.html v=info.date %} · {{ info.time }}
+    </p>
+    <p class="banner-actions">
+      <a class="btn btn-primary" href="#cfp">Call for Abstracts</a>
+      <a class="btn btn-outline" href="{{ info.links.registration }}">Register at {{ info.host.short }}</a>
+    </p>
+  </div>
+</div>
+
+{%- if info.news and info.news.size > 0 %}
+<div class="news-bar">
+  <div class="container">
+    {%- for n in info.news %}
+    <p><strong>{{ n.date }}</strong> {{ n.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+    {%- endfor %}
+  </div>
+</div>
+{%- endif %}
+
+<main id="main">
+  <section id="about" class="section">
+    <div class="container">
+      <h2>About the Workshop</h2>
+      <div class="prose">{{ text.about | markdownify }}</div>
+      <h3>Scope</h3>
+      <ul class="scope">
+        {%- for s in text.scope %}
+        <li>{{ s | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>
+        {%- endfor %}
+      </ul>
+      <aside class="note">
+        <h3>The INDIS series</h3>
+        {{ text.series | markdownify }}
+      </aside>
+    </div>
+  </section>
+
+  <section id="dates" class="section">
+    <div class="container">
+      <h2>Important Dates</h2>
+      <table class="dates">
+        <tbody>
+          {%- for d in e.dates %}
+          <tr{% if d.highlight %} class="is-key"{% endif %}>
+            <th scope="row">{{ d.what }}</th>
+            <td>{% if d.previous %}<del>{{ d.previous }}</del> {% endif %}{% include value.html v=d.date %}</td>
+          </tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+      <p class="small-note">{{ text.dates_note }}</p>
+    </div>
+  </section>
+
+  <section id="cfp" class="section">
+    <div class="container">
+      <h2>Call for Abstracts</h2>
+      <div class="prose">{{ text.cfp_intro | markdownify }}</div>
+      <ol class="topics">
+        {%- for t in e.topics %}
+        <li>{{ t | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>
+        {%- endfor %}
+      </ol>
+      <h3>Submission Guidelines</h3>
+      <table class="kv">
+        <tbody>
+          {%- for g in text.guidelines %}
+          <tr><th scope="row">{{ g.label }}</th><td>{% include value.html v=g.value md=true %}</td></tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+      {%- assign sub = info.links.submission | default: "TBA" | append: "" %}
+      {%- assign sub_head = sub | slice: 0, 3 %}
+      {%- if sub_head != "TBA" %}
+      <p class="section-action"><a class="btn btn-primary" href="{{ sub }}">Submit via EasyChair</a></p>
+      {%- endif %}
+    </div>
+  </section>
+
+  <section id="program" class="section">
+    <div class="container">
+      <h2>Program</h2>
+      <p class="small-note program-note">{{ text.program_note }}</p>
+      <table class="program">
+        <thead>
+          <tr><th scope="col">Time</th><th scope="col">Session</th></tr>
+        </thead>
+        <tbody>
+          {%- for item in e.program %}
+          <tr{% if item.kind %} class="is-{{ item.kind }}"{% endif %}>
+            <td class="pg-time">{% if item.time %}{{ item.time }}<br>{% endif %}<span>{{ item.duration }}</span></td>
+            <td>
+              <span class="pg-title">{{ item.title }}</span>
+              {%- if item.who %}<br><span class="pg-who">{% include value.html v=item.who %}</span>{% endif %}
+              {%- if item.details %}
+              <div class="pg-details">{{ item.details | markdownify }}</div>
+              {%- endif %}
+            </td>
+          </tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="keynote" class="section">
+    <div class="container">
+      <h2>Keynote</h2>
+      {%- for k in e.people.keynotes %}
+      {%- if k.name == nil or k.name == "TBA" %}
+      <div class="speaker is-placeholder">
+        <span class="avatar avatar-empty" aria-hidden="true">?</span>
+        <p>The keynote speaker will be announced soon.</p>
+      </div>
+      {%- else %}
+      <article class="speaker">
+        {% include avatar.html p=k %}
+        <div class="speaker-body">
+          <h3>{% include value.html v=k.title %}</h3>
+          <p class="speaker-name">{% if k.url %}<a href="{{ k.url }}">{{ k.name }}</a>{% else %}{{ k.name }}{% endif %}{% if k.affiliation %}, {{ k.affiliation }}{% endif %}</p>
+          {%- if k.abstract %}
+          <p class="speaker-label">Abstract</p>
+          {{ k.abstract | markdownify }}
+          {%- endif %}
+          {%- if k.bio %}
+          <p class="speaker-label">Biography</p>
+          {{ k.bio | markdownify }}
+          {%- endif %}
+        </div>
+      </article>
+      {%- endif %}
+      {%- endfor %}
+    </div>
+  </section>
+
+  <section id="organizers" class="section">
+    <div class="container">
+      <h2>Organizers</h2>
+      {%- for g in e.people.groups %}
+      <h3>{{ g.title }}</h3>
+      {%- if g.members and g.members.size > 0 %}
+      <ul class="people">
+        {%- for p in g.members %}
+        {% include person.html p=p %}
+        {%- endfor %}
+      </ul>
+      {%- else %}
+      <p class="tbd">{{ g.empty_note | default: "To be announced." }}</p>
+      {%- endif %}
+      {%- endfor %}
+    </div>
+  </section>
+
+  <section id="venue" class="section">
+    <div class="container">
+      <h2>Venue &amp; Registration</h2>
+      <div class="venue">
+        <figure>
+          <img src="{{ info.venue.photo.src | relative_url }}" alt="{{ info.venue.photo.alt }}" width="1400" height="1050" loading="lazy">
+          {%- if info.venue.photo.caption %}
+          <figcaption>{{ info.venue.photo.caption }}</figcaption>
+          {%- endif %}
+        </figure>
+        <div class="venue-details">
+          <p><strong>{{ info.venue.name }}</strong><br>{{ info.venue.address }}</p>
+          <p>Room: {% include value.html v=info.room %}<br>Nearest MRT: {{ info.venue.transit }}</p>
+          <ul class="venue-links">
+            {%- for l in info.venue.links %}
+            <li><a href="{{ l.url }}">{{ l.label }}</a></li>
+            {%- endfor %}
+          </ul>
+        </div>
+      </div>
+      <h3>Registration</h3>
+      <div class="prose">{{ text.registration | markdownify }}</div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="container">
+      <h2>Contact</h2>
+      <div class="prose">{{ text.contact | markdownify }}</div>
+      {%- assign em = info.contact.email | default: "TBA" | append: "" %}
+      {%- assign em_head = em | slice: 0, 3 %}
+      <table class="kv">
+        <tbody>
+          <tr><th scope="row">Email</th><td>{% if em_head == "TBA" %}{% include value.html v=em %}{% else %}<a href="mailto:{{ em }}">{{ em }}</a>{% endif %}</td></tr>
+          <tr><th scope="row">Mailing list</th><td>{% include value.html v=info.contact.mailing_list md=true %}</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+{%- if e.logos %}
+<section class="partners" aria-label="Institutions">
+  <div class="container partners-inner">
+    {%- for g in e.logos %}
+    <div>
+      <h2 class="partners-title">{{ g.title }}</h2>
+      <ul class="logo-row">
+        {%- for l in g.items %}
+        <li><a href="{{ l.url }}" title="{{ l.name }}"{% if l.dark %} class="is-dark"{% endif %}><img src="{{ l.image | relative_url }}" alt="{{ l.name }}" style="height: {{ l.height | default: 36 }}px" loading="lazy"></a></li>
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- endfor %}
+  </div>
+</section>
+{%- endif %}
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© {{ site.time | date: "%Y" }} INDIS-SCA Organizing Committee · In conjunction with <a href="{{ info.host.url }}">{{ info.host.short }}</a> · Sister workshop of <a href="{{ info.links.series }}">INDIS at SC</a></p>
+    <p>Last updated {{ site.time | date: "%-d %B %Y" }}</p>
+  </div>
+</footer>
